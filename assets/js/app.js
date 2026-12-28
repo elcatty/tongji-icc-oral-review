@@ -1,5 +1,5 @@
 import { SITE, CHAPTERS, ORAL, ORAL_EXAM } from './data.js?v=20261227-2';
-import { DIALOGUES } from './dialogues.js?v=20261228-1';
+import { DIALOGUES } from './dialogues.js?v=20261228-2';
 
 const STORE_KEY = 'icc-oral-v1';
 const THEME_KEY = 'icc-oral-theme';
