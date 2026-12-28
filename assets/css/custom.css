@@ -122,3 +122,17 @@
   .oral-stats { grid-template-columns: 1fr 1fr; }
   .topbar-link[href*="tongji-study-hub"] { display: none; }
 }
+
+/* ── 双人对话示例 ─────────────────────────────────────────────────────── */
+.oral-dialogue { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); overflow: hidden; }
+.oral-dialogue > summary { cursor: pointer; padding: 12px 14px; font-weight: 650; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.oral-dialogue > summary::-webkit-details-marker { display: none; }
+.oral-dialogue > summary::after { content: "＋"; color: var(--accent); font-weight: 700; }
+.oral-dialogue[open] > summary::after { content: "−"; }
+.oral-dialogue__body { padding: 0 14px 14px; display: grid; gap: 10px; }
+.oral-turn { display: flex; gap: 10px; align-items: flex-start; }
+.oral-turn p { margin: 0; line-height: 1.75; color: var(--ink-2); font-size: 14px; }
+.oral-speaker { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px; background: var(--accent); color: var(--on-accent); margin-top: 2px; }
+.oral-turn--b .oral-speaker { background: var(--teal); }
+.oral-turn--b p { color: var(--ink); }
+.oral-dialogue__note { margin: 0 0 4px; color: var(--muted); font-size: 12.5px; line-height: 1.65; }

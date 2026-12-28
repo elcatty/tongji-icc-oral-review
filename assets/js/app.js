@@ -1,4 +1,5 @@
 import { SITE, CHAPTERS, ORAL, ORAL_EXAM } from './data.js?v=20261227-2';
+import { DIALOGUES } from './dialogues.js?v=20261228-1';
 
 const STORE_KEY = 'icc-oral-v1';
 const THEME_KEY = 'icc-oral-theme';
@@ -177,7 +178,7 @@ function renderHome() {
     <div class="oral-stat"><b>${favorites}</b><span>已收藏</span></div>
     <div class="oral-stat"><b>${avg}</b><span>平均自评（1–4 级）</span></div>
   </div>
-  <div class="callout oral-source"><div><strong>题目来源：</strong>教材课后 Discussion 与 Case Study；<strong>示范回答：</strong>AI 生成，非教材原文，仅供练习。当前收录 ${ORAL.length} 个话题，其中 Case Study ${ORAL.filter((o) => o.case).length} 个。</div></div>
+  <div class="callout oral-source"><div><strong>题目来源：</strong>教材课后 Discussion 与 Case Study；<strong>示范回答：</strong>AI 生成，非教材原文，仅供练习。当前收录 ${ORAL.length} 个话题，其中 Case Study ${ORAL.filter((o) => o.case).length} 个；每道题附 2 篇双人对话示例，每篇约 5–6 分钟。</div></div>
   <div class="oral-filters">
     <div class="oral-filter-row"><span class="oral-filter-label">章节</span>${chapterChips}</div>
     <div class="oral-toolbar">
@@ -232,6 +233,7 @@ function renderTopic(o, preserveScroll = false) {
   const keyPoints = (o.key_points || []).map((p) => `<li>${esc(p)}</li>`).join('');
   const answers = (o.approaches || []).map((a) => `<div class="oral-answer"><span class="oral-answer__label">${esc(a.label || '示范回答')}</span>${esc(a.text_en || '')}</div>`).join('');
   const phrases = (o.phrases || []).map((p) => `<span class="oral-phrase">${esc(p)}</span>`).join('');
+  const dialogues = DIALOGUES[o.id] || [];
   const rubric = (ORAL_EXAM.levels || []).map((l) => `<div class="oral-rubric__item"><b>${esc(l[0])}</b>：${esc(l[1])}</div>`).join('');
   appEl.innerHTML = `
   <div class="row row--between row--wrap" style="margin-bottom:14px;">
@@ -259,6 +261,10 @@ function renderTopic(o, preserveScroll = false) {
       <div class="oral-timer__hint">实际考试为两人面对面 5 分钟；这里用 10 分钟做完整练习。开始计时后会自动记为“已练习”。</div>
     </div>
     <details class="oral-details"><summary>要点 Key Points</summary><div class="oral-details__body"><ul>${keyPoints}</ul></div></details>
+    ${dialogues.length ? `<details class="oral-details" open><summary>双人对话示例 · ${dialogues.length} 篇</summary><div class="oral-details__body">
+      <p class="oral-dialogue__note">每篇约 5–6 分钟（${dialogues.map((d) => d.wordCount).join(' / ')} 词）。A 为主答、B 为追问；第二篇交换角色。建议先按角色自己说一遍，再对照文本，不要整篇背诵。</p>
+      ${dialogues.map((d, i) => `<details class="oral-dialogue"><summary>对话 ${i + 1} · ${d.wordCount} 词 · 约 ${d.minutes} 分钟 · ${d.main} 主答 / ${d.partner} 追问</summary><div class="oral-dialogue__body">${d.turns.map((t) => `<div class="oral-turn oral-turn--${t.speaker.toLowerCase()}"><span class="oral-speaker">${t.speaker}</span><p>${esc(t.text)}</p></div>`).join('')}</div></details>`).join('')}
+    </div></details>` : ''}
     <details class="oral-details"><summary>示范回答 Sample Answers</summary><div class="oral-details__body">${answers}</div></details>
     ${phrases ? `<details class="oral-details"><summary>常用表达 Phrases</summary><div class="oral-details__body"><div class="oral-phrases">${phrases}</div></div></details>` : ''}
     <details class="oral-details"><summary>考试形式与评分</summary><div class="oral-details__body"><p><b>形式：</b>${esc(ORAL_EXAM.format || '')}</p><p><b>评分依据：</b>${esc(ORAL_EXAM.basis || '')}</p></div></details>
